@@ -49,7 +49,11 @@ If you already run a status line (such as `npx -y ccstatusline@latest` or `~/.cl
 
 ```sh
 ~/.claude/bin/claude-rate-limits-tap.sh --check
+~/.claude/bin/claude-rate-limits-tap.sh --check --days 30
+~/.claude/bin/claude-rate-limits-tap.sh --check --json
 ```
+
+Pass `--days N` to change the JSONL lookback window (default `7`) or `--json` for machine-readable output suitable for `tmux`, SketchyBar, SwiftBar, or custom scripts. Incomplete JSONL lines written during an active Claude Code turn are skipped safely.
 
 Example output:
 
@@ -79,6 +83,16 @@ Local JSONL Tokens (last 7 days):
 This script powers the local Claude Code status-line tap pattern behind **[Dockspace for Mac (`getdock.space`)](https://getdock.space/how-claude-code-limits-work)** (built by JBer) — a native Swift/AppKit Liquid Glass bar that sits beside or in place of the macOS Dock (and stays visible when MacBook camera notches hide top menu bar icons).
 
 In Dockspace, hovering the AI Limits tile opens a live 13-week spending and activity dashboard across **Claude Code**, **OpenAI Codex CLI**, and **Google Antigravity**, plus a multi-agent session board (`working`, `needs you`, `done`, `idle`).
+
+---
+
+## Testing
+
+Run the POSIX `sh` smoke test suite locally (requires `python3` 3.9+):
+
+```sh
+./tests/test_tap.sh
+```
 
 ---
 
